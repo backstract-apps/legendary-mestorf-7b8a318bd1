@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: legendary-mestorf-7b8a318bd1-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-1-backstractelb-4b8e19-coll-4bf5e232dd794dc18fd1e2c025336b20/ # e.g. /infallible-naveen-... legendary-mestorf-7b8a318bd1/
+  scaleTargetRef:
+    name: legendary-mestorf-7b8a318bd1-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: legendary-mestorf-7b8a318bd1-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 300 # 5 min
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
